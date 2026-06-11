@@ -33,35 +33,38 @@ blueprint-ai/
 └── .env.example       # Environment configuration template
 ```
 1. Start the AI Service (Python):
+```text
 cd ai-service && source venv/bin/activate && uvicorn app.main:app --reload --port 8000
-
-2. Start the API Gateway (Express):
+```
+3. Start the API Gateway (Express):
+```text
 cd backend && npm run dev
-
-3. Start the Frontend (Next.js):
+```
+5. Start the Frontend (Next.js):
+```text
 cd frontend && npm run dev
-
+```
 Once all services are running, open your browser and navigate to http://localhost:3000.
 
 ## Deployment with Docker (Recommended)
 
 To skip installing Node.js and Python dependencies directly on your machine, you can run the entire system using Docker. Make sure the Docker daemon is running, then execute the following command in the root folder:
-
+```text
 docker compose up --build
-
+```
 Docker will download the images, spin up the containers, and map the ports automatically. The application will be available at http://localhost:3000.
 
 ## Configuration (.env)
 
 Key environment variables you can customize in your .env file:
-
+```text
 * PORT — API Gateway port (defaults to 4000).
 * FRONTEND_URL — Frontend URL used for CORS configurations (http://localhost:3000).
 * OPENAI_API_KEY — Your LLM API key (optional; if left blank, the app uses local templates).
 * OPENAI_MODEL — The specific AI model handling requests (e.g., gpt-4o or your chosen DeepSeek model).
 * MAX_TOKENS — Response token limit for prompt generation (set to 1500).
 * NEXT_PUBLIC_API_URL — URL pointing the frontend to the gateway (http://localhost:4000/api).
-
+```
 ## License
 
 This project is open-source and licensed under the MIT License. Feel free to fork, modify, and use it as you see fit.
