@@ -15,6 +15,7 @@ The project is built on a microservices architecture, keeping the frontend, API 
 
 ## Project Structure
 
+```text
 blueprint-ai/
 ├── frontend/          # Next.js user interface
 │   └── src/
@@ -30,37 +31,7 @@ blueprint-ai/
 │       └── services/  # Core prompt engineering logic
 ├── docker-compose.yml # Single-command container deployment setup
 └── .env.example       # Environment configuration template
-
-## Getting Started
-
-### Prerequisites
-* Node.js (v20 or higher)
-* Python (v3.12 or higher)
-
-### Step 1. Install Dependencies
-
-Open your terminal and run the following commands to install packages for all three services:
-
-cd backend && npm install && cd ..
-
-cd ai-service
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-cd ..
-
-cd frontend && npm install && cd ..
-
-### Step 2. Environment Variables
-
-Create a local configuration file by copying the template, then add your API keys if needed:
-
-cp .env.example .env
-
-### Step 3. Run the App
-
-Since the app is split into three services, you will need to open three terminal windows for local development without Docker:
-
+```
 1. Start the AI Service (Python):
 cd ai-service && source venv/bin/activate && uvicorn app.main:app --reload --port 8000
 
